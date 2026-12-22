@@ -85,9 +85,6 @@ The suite in `validation_suite.py` checks the model across complementary dimensi
 ```bash
 cd fire_control_v6
 pytest -q
-```bash
-cd fire_control_v6
-pytest -q
 
 ## Module & Validation Summary
 
