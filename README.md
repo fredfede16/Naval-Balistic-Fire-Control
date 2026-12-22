@@ -88,3 +88,19 @@ pytest -q
 ```bash
 cd fire_control_v6
 pytest -q
+
+## Module & Validation Summary
+
+| Module | Physical / Numerical Scope | Primary Validation Checks |
+| :--- | :--- | :--- |
+| `atmosphere_drag.py` | ISA atmosphere, latitude/altitude gravity, G7 drag, wind shear & veer | `validate_isa_hydrostatic_and_mach` |
+| `ballistics_solver.py` | 3D `DOP853` trajectories, curvature, Coriolis, homotopy + `fsolve` | `validate_vacuum_parabola`, `validate_integrator_convergence`, `validate_solver_closure`, `validate_conservation_and_symmetry` |
+| `tracking_ekf.py` | Polar radar with time-tag error and planar EKF `[px, py, vx, vy]` | `validate_ekf_consistency_nees` |
+| `timing_motion.py` | Timing chain, `ShipMotion` wave response, pointing errors & mount limits | `validate_ship_motion_and_pointing` |
+| `analysis_dispersion.py` | Monte Carlo (`CEP`, `R95`, `p_hit`), salvo adjustment, ablation, CSV tables | Reproducible seed runs and sensitivity comparisons |
+
+## Boundary Conditions & Edge Cases
+
+* **Firing solver convergence**: `solve_firing_angles` requires at least two vacuum candidate solutions and filters out roots that fail to converge along the homotopy path or leave a residual miss of `0.5 m` or more.
+* **Altitude & sea-state limits**: `density_ratio` drops to `0.0` above `_ISA_TOP` (`86 km`), and `ShipMotion` yields zero RMS motion statistics in calm seas (`hs = 0.0`).
+* **Numerical safeguards**: `monte_carlo` and `adjust_fire` discard non-impacting or `NaN` shots before computing summary statistics, and apply a small diagonal regularization (`1e-9 * np.eye(4)`) prior to Cholesky decomposition or NEES evaluation.
