@@ -81,10 +81,10 @@ The suite in `validation_suite.py` checks the model across complementary dimensi
 
 ## 4. Running Tests and Usage Example
 
-### Run the test suite
 ```bash
 cd fire_control_v6
-pytest -q```
+pytest -q
+```
 
 ## Module & Validation Summary
 
