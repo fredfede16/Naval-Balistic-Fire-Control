@@ -1,3 +1,4 @@
+import math
 import numpy as np
 
 from ballistics_solver import ship_position, solve_firing_angles
