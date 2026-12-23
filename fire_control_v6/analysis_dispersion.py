@@ -183,7 +183,7 @@ d_alpha = (np.array(alpha_shot, dtype=float) - base) / step
 jac = np.column_stack([d_phi, d_alpha])
 
 shots = np.full((trials, salvos, rounds, 2), np.nan)
-    for tr in range(trials):
+for tr in range(trials):
         common = rng.standard_normal(n_cols + 4)
         corr = np.zeros(2)
         for sv in range(salvos):
