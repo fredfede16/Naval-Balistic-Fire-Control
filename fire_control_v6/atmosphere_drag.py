@@ -74,7 +74,7 @@ def speed_of_sound(h):
 def gravity_at_latitude(lat_deg):
     s = np.sin(np.radians(lat_deg))
     s2 = np.sin(2.0 * np.radians(lat_deg))
-    return 9.780327 * (1.0 + 0.0053024 * (s ** 2) - 0.000058 * (s2 ** 2))
+    return 9.780327 * (1.0 + 0.0053024 * (s ** 2) - 0.0000058 * (s2 ** 2))
 
 
 def gravity_at_altitude(g0, h):
