@@ -56,13 +56,14 @@ SIGMA = {
     "target heading": np.radians(2.0),  # rad, error in the measured target heading
     "ship speed": 0.5,  # m/s
 }
-
+# Nominal OTO Melara / Leonardo 127/64 LW reference parameters; form_factor and mount
+# limits/rates reflect model assumptions / specific installation envelope.
 GUN_127_64 = dict(
     name="Leonardo (OTO Melara) 127/64 LW",
     calibre=0.127,
     mass=30.7,
     v0=808.0,
-    form_factor=0.915,
+    form_factor=0.915, #model shape factor relative to G7
     train_rate=40.0,
     train_accel=60.0,
     elev_rate=30.0,
