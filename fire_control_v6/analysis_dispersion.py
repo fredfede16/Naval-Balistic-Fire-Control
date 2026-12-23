@@ -172,10 +172,15 @@ def adjust_fire(solution, scen, trials=150, salvos=5, rounds=3, obs_sigma=SPOTTI
     n_cols = len(names) + len(extra)
     zero = errors(np.zeros(n_cols + 4), np.zeros(n_cols))
     step = 2e-4
-    base = np.array(_fire_shot(ctx, zero))
-    d_phi = (np.array(_fire_shot(ctx, zero, d_phi_corr=step)) - base) / step
-    d_alpha = (np.array(_fire_shot(ctx, zero, d_alpha_corr=step)) - base) / step
-    jac = np.column_stack([d_phi, d_alpha])
+    base_shot = _fire_shot(ctx, zero)
+    phi_shot = _fire_shot(ctx, zero, d_phi_corr=step)
+    alpha_shot = _fire_shot(ctx, zero, d_alpha_corr=step)
+    if base_shot is None or phi_shot is None or alpha_shot is None:
+    return None
+base = np.array(base_shot, dtype=float)
+d_phi = (np.array(phi_shot, dtype=float) - base) / step
+d_alpha = (np.array(alpha_shot, dtype=float) - base) / step
+jac = np.column_stack([d_phi, d_alpha])
 
     shots = np.full((trials, salvos, rounds, 2), np.nan)
     for tr in range(trials):
