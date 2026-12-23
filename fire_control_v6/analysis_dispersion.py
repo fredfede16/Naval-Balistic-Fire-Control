@@ -176,7 +176,7 @@ def adjust_fire(solution, scen, trials=150, salvos=5, rounds=3, obs_sigma=SPOTTI
     phi_shot = _fire_shot(ctx, zero, d_phi_corr=step)
     alpha_shot = _fire_shot(ctx, zero, d_alpha_corr=step)
     if base_shot is None or phi_shot is None or alpha_shot is None:
-    return None
+        return None
 base = np.array(base_shot, dtype=float)
 d_phi = (np.array(phi_shot, dtype=float) - base) / step
 d_alpha = (np.array(alpha_shot, dtype=float) - base) / step
