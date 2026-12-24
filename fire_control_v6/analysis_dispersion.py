@@ -196,8 +196,7 @@ for tr in range(trials):
                 seen.append(np.array(r) + rng.normal(0.0, obs_sigma, 2))
             if seen:
                 corr += np.linalg.solve(jac, -gain * np.mean(seen, axis=0))
-
-    out = {"salvos": salvos, "rounds": rounds, "trials": trials, "lethal": lethal, "obs_sigma": obs_sigma, "gain": gain, "cep": [], "r95": [], "p_hit": [], "p_any": [], "bias": []}
+                out = {"salvos": salvos, "rounds": rounds, "trials": trials, "lethal": lethal, "obs_sigma": obs_sigma, "gain": gain, "cep": [], "r95": [], "p_hit": [], "p_any": [], "bias": []}
     for sv in range(salvos):
         m = shots[:, sv].reshape(-1, 2)
         ok = ~np.isnan(m[:, 0])
