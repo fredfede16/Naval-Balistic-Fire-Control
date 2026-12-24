@@ -196,18 +196,18 @@ for tr in range(trials):
                 seen.append(np.array(r) + rng.normal(0.0, obs_sigma, 2))
             if seen:
                 corr += np.linalg.solve(jac, -gain * np.mean(seen, axis=0))
-                out = {"salvos": salvos, "rounds": rounds, "trials": trials, "lethal": lethal, "obs_sigma": obs_sigma, "gain": gain, "cep": [], "r95": [], "p_hit": [], "p_any": [], "bias": []}
-    for sv in range(salvos):
-        m = shots[:, sv].reshape(-1, 2)
-        ok = ~np.isnan(m[:, 0])
-        radial = np.hypot(m[ok, 0], m[ok, 1])
-        hits = np.hypot(shots[:, sv, :, 0], shots[:, sv, :, 1]) <= lethal
-        out["cep"].append(float(np.median(radial)))
-        out["r95"].append(float(np.percentile(radial, 95)))
-        out["p_hit"].append(float(np.mean(radial <= lethal)))
-        out["p_any"].append(float(np.mean(hits.any(axis=1))))
-        out["bias"].append(m[ok].mean(axis=0))
-    return out
+out = {"salvos": salvos, "rounds": rounds, "trials": trials, "lethal": lethal, "obs_sigma": obs_sigma, "gain": gain, "cep": [], "r95": [], "p_hit": [], "p_any": [], "bias": []}
+for sv in range(salvos):
+    m = shots[:, sv].reshape(-1, 2)
+    ok = ~np.isnan(m[:, 0])
+    radial = np.hypot(m[ok, 0], m[ok, 1])
+    hits = np.hypot(shots[:, sv, :, 0], shots[:, sv, :, 1]) <= lethal
+    out["cep"].append(float(np.median(radial)))
+    out["r95"].append(float(np.percentile(radial, 95)))
+    out["p_hit"].append(float(np.mean(radial <= lethal)))
+    out["p_any"].append(float(np.mean(hits.any(axis=1))))
+    out["bias"].append(m[ok].mean(axis=0))
+return out
 
 
 def ablation_study(solution, scen, motion_stats=None):
